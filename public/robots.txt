@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thelanlab.iamjosejoe.workers.dev/sitemap-index.xml
