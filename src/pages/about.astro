@@ -1,0 +1,36 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`About | ${SITE_TITLE}`}
+			description="About The LAN Lab and what I write about."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>About</h1>
+			<p>
+				<strong>{SITE_TITLE}</strong> is my personal engineering log focused on network engineering
+				and automation. I write down lab setups, troubleshooting sessions, and small scripts so I
+				can remember what worked—and hopefully help someone else learning the same path.
+			</p>
+
+			<h2>Focus areas</h2>
+			<ul>
+				<li>Switching, routing, and packet-level troubleshooting</li>
+				<li>Home and virtual networking labs</li>
+				<li>Python network automation (Netmiko, NAPALM, Nornir, Scapy, python-nmap)</li>
+				<li>Simple, repeatable configs and documentation</li>
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>

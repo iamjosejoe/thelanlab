@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PostList from '../components/PostList.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (
+	await getCollection('blog', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
+)
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 5);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro">
+				<h1>{SITE_TITLE}</h1>
+				<p>
+					A quiet notebook documenting my path through <strong>network engineering</strong> and{' '}
+					<strong>automation</strong>—lab builds, routing notes, troubleshooting logs, and Python
+					scripts.
+				</p>
+			</section>
+
+			<section class="recent">
+				<div class="section-head">
+					<h2>Recent posts</h2>
+					<a class="view-all" href="/blog">All posts &rarr;</a>
+				</div>
+				<PostList posts={posts} />
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.intro {
+		margin-bottom: 3rem;
+	}
+
+	.intro h1 {
+		margin-bottom: 0.6rem;
+	}
+
+	.intro p {
+		color: var(--text-muted);
+		font-size: 1.05rem;
+		max-width: 58ch;
+		margin: 0;
+	}
+
+	.intro strong {
+		color: var(--text);
+		font-weight: 700;
+	}
+
+	.section-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 0.9rem;
+	}
+
+	.section-head h2 {
+		margin: 0;
+		font-size: 1.1rem;
+	}
+
+	.view-all {
+		font-size: 0.88rem;
+		color: var(--text-muted);
+		text-decoration: none;
+	}
+
+	.view-all:hover {
+		color: var(--accent);
+	}
+</style>

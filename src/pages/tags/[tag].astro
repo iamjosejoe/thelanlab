@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import PostList from '../../components/PostList.astro';
+import { SITE_TITLE } from '../../consts';
+
+export async function getStaticPaths() {
+	const posts = (
+		await getCollection('blog', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
+	).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+	const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+
+	return tags.map((tag) => ({
+		params: { tag },
+		props: {
+			tag,
+			posts: posts.filter((post) => post.data.tags.includes(tag)),
+		},
+	}));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`#${tag} | ${SITE_TITLE}`}
+			description={`Posts tagged with #${tag}.`}
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<a class="back-link" href="/tags">&larr; All tags</a>
+			<h1><span class="muted">#</span>{tag}</h1>
+			<p class="muted lead">
+				{posts.length} {posts.length === 1 ? 'post' : 'posts'}
+			</p>
+			<PostList posts={posts} />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.back-link {
+		display: inline-block;
+		margin-bottom: 1.25rem;
+		font-size: 0.88rem;
+		color: var(--text-muted);
+		text-decoration: none;
+	}
+
+	.back-link:hover {
+		color: var(--accent);
+	}
+
+	.lead {
+		margin-bottom: 1.5rem;
+	}
+</style>

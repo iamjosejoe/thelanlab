@@ -1,0 +1,25 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`404 | ${SITE_TITLE}`} description="Page not found." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<p class="mono muted">404</p>
+			<h1>Page not found</h1>
+			<p class="muted">That link doesn&rsquo;t exist or may have moved.</p>
+			<p>
+				<a href="/">&larr; Back home</a> &nbsp;&middot;&nbsp; <a href="/blog">Browse all posts</a>
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>

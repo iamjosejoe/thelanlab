@@ -1,0 +1,148 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+const tracks = [
+	{
+		title: 'Networking Fundamentals',
+		items: [
+			{ topic: 'OSI & TCP/IP models, subnetting, ARP, DNS, DHCP', status: 'In progress' },
+			{ topic: 'VLANs, trunking (802.1Q), and Spanning Tree Protocol', status: 'Planned' },
+			{ topic: 'Packet captures and troubleshooting with Wireshark', status: 'Planned' },
+		],
+	},
+	{
+		title: 'Routing & Switching',
+		items: [
+			{ topic: 'Static routing, OSPF single- and multi-area', status: 'Planned' },
+			{ topic: 'ACLs, NAT, and basic device hardening (SSH, AAA)', status: 'Planned' },
+			{ topic: 'BGP fundamentals and route filtering', status: 'Planned' },
+		],
+	},
+	{
+		title: 'Lab Environment',
+		items: [
+			{ topic: 'Virtual lab setup (EVE-NG / GNS3 / Containerlab)', status: 'In progress' },
+			{ topic: 'Repeatable baseline configs and backups', status: 'Planned' },
+		],
+	},
+	{
+		title: 'Python & Network Automation',
+		items: [
+			{ topic: 'Python basics for engineers (files, JSON/YAML, Jinja2)', status: 'In progress' },
+			{ topic: 'SSH automation with Netmiko', status: 'In progress' },
+			{ topic: 'Multi-vendor abstractions with NAPALM', status: 'Planned' },
+			{ topic: 'Concurrent automation with Nornir', status: 'Planned' },
+			{ topic: 'Network discovery & packet work (python-nmap, Scapy)', status: 'Planned' },
+		],
+	},
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Roadmap | ${SITE_TITLE}`}
+			description="My learning roadmap across network engineering and automation."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Roadmap</h1>
+			<p class="muted lead">
+				A living checklist of what I am studying, building in the lab, and documenting here. Edit
+				<code>src/pages/roadmap.astro</code> as you complete each milestone.
+			</p>
+
+			{tracks.map((track) => (
+				<section class="track">
+					<h2>{track.title}</h2>
+					<ul class="items">
+						{track.items.map((item) => (
+							<li>
+								<span>{item.topic}</span>
+								<span
+									class:list={[
+										'status mono',
+										{
+											done: item.status === 'Done',
+											active: item.status === 'In progress',
+										},
+									]}
+								>
+									{item.status}
+								</span>
+							</li>
+						))}
+					</ul>
+				</section>
+			))}
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.lead {
+		margin-bottom: 2rem;
+	}
+
+	.track {
+		margin-bottom: 2rem;
+	}
+
+	.track h2 {
+		font-size: 1.15rem;
+		margin-top: 0;
+		margin-bottom: 0.75rem;
+	}
+
+	.items {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.items li {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.65rem 0;
+		margin: 0;
+		border-bottom: 1px solid var(--border);
+		font-size: 0.96rem;
+	}
+
+	.status {
+		font-size: 0.75rem;
+		color: var(--text-muted);
+		background: var(--surface-subtle);
+		border: 1px solid var(--border);
+		border-radius: 4px;
+		padding: 0.1rem 0.45rem;
+		white-space: nowrap;
+	}
+
+	.status.active {
+		color: var(--accent);
+		border-color: var(--accent);
+		background: var(--accent-soft);
+	}
+
+	.status.done {
+		color: var(--accent);
+	}
+
+	@media (max-width: 560px) {
+		.items li {
+			flex-direction: column;
+			gap: 0.35rem;
+		}
+	}
+</style>
