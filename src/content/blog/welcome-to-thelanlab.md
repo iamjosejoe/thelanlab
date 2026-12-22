@@ -3,7 +3,7 @@ title: 'Welcome to The LAN Lab'
 description: 'Why I started this blog and what I am documenting here.'
 pubDate: 2026-12-22
 category: 'General'
-tags: ['networking', 'automation', 'meta']
+tags: ['networking', 'automation']
 ---
 
 This is the first entry in **The LAN Lab**—a simple place to document what I build, break, fix, and automate as I grow in network engineering.
