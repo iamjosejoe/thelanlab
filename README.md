@@ -1,6 +1,6 @@
 # The LAN Lab
 
-A clean, lightweight static blog built with **Astro** for documenting network engineering labs and automation notes. Hosted for **$0/month** on Cloudflare Workers Static Assets (no database, no R2, no credit card required).
+A clean, lightweight static blog built with **Astro** for documenting network engineering labs and automation notes. 
 
 ## Local Commands
 
@@ -33,7 +33,7 @@ Write your post in Markdown here.
 - Update site title, description, email, or GitHub URL in `src/consts.ts`.
 - Update `site` in `astro.config.mjs` once you know your live URL (used for canonical links, RSS, and sitemap).
 
-## Deploying to Cloudflare ($0/month)
+## Deploying to Cloudflare
 
 1. Push this repo to GitHub.
 2. In the Cloudflare Dashboard: **Workers & Pages → Create → Import a repository**.
